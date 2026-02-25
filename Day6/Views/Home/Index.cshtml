@@ -1,0 +1,95 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        background-color: #000;
+        color: #ffffff;
+        overflow-x: hidden;
+    }
+
+    /* GT63 Background */
+    .bg-car {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('/Images/L7VRK9.webp') center center / cover no-repeat;
+        z-index: -2;
+    }
+
+    /* Dark overlay */
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: -1;
+    }
+
+    /* Glass Container */
+    .container-mercedes {
+        max-width: 1000px;
+        margin: 80px auto;
+        padding: 60px;
+        background: rgba(0, 0, 0, 0.25);
+        border-radius: 25px;
+        box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 52px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        margin-bottom: 30px;
+    }
+
+    p {
+        font-size: 20px;
+        font-weight: 500;
+        opacity: 0.9;
+        margin-bottom: 40px;
+    }
+
+    .btn-mercedes {
+        padding: 14px 35px;
+        border-radius: 50px;
+        border: 1px solid #ffffff;
+        background: transparent;
+        color: #ffffff;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .btn-mercedes:hover {
+            background: #ffffff;
+            color: #000;
+            transform: scale(1.07);
+        }
+</style>
+
+<!-- Background -->
+<div class="bg-car"></div>
+<div class="overlay"></div>
+
+<div class="container-mercedes">
+    <h1>Welcome</h1>
+
+    <p>Experience performance. Precision. Luxury.</p>
+
+    <a asp-controller="Events" asp-action="Index" class="btn-mercedes">
+        View Events
+    </a>
+</div>

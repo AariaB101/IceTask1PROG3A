@@ -1,0 +1,170 @@
+﻿@model IEnumerable<Day6.Models.Event>
+
+@{
+    ViewData["Title"] = "Events";
+}
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        background-color: #000;
+        color: #ffffff;
+        overflow-x: hidden;
+    }
+
+    /* Background */
+    .bg-car {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('/Images/New-2019-Mercedes-Benz-AMG-GT63-63.jpg') center center / cover no-repeat;
+        z-index: -2;
+    }
+
+    /* Dark overlay for readability */
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: -1;
+    }
+
+    /* Transparent Glass Container */
+    .container-mercedes {
+        max-width: 1000px;
+        margin: 80px auto;
+        padding: 60px;
+        background: rgba(0, 0, 0, 0.25);
+        border-radius: 25px;
+       
+        box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+    }
+
+    h1 {
+        font-size: 52px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        margin-bottom: 40px;
+    }
+
+    /* Rounded Mercedes Button */
+    .btn-mercedes {
+        padding: 14px 35px;
+        border-radius: 50px;
+        border: 1px solid #ffffff;
+        background: transparent;
+        color: #ffffff;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        margin-bottom: 30px;
+    }
+
+        .btn-mercedes:hover {
+            background: #ffffff;
+            color: #000;
+            transform: scale(1.07);
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        text-align: left;
+        padding: 20px 10px;
+        font-size: 13px;
+        text-transform: uppercase;
+        color: #cccccc;
+        letter-spacing: 3px;
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    td {
+        padding: 25px 10px;
+        font-size: 20px;
+        font-weight: 600;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    tr:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .actions a {
+        margin-right: 20px;
+        font-size: 14px;
+        text-transform: uppercase;
+        color: #ffffff;
+        text-decoration: none;
+        transition: 0.3s;
+        letter-spacing: 1px;
+    }
+
+        .actions a:hover {
+            opacity: 0.7;
+        }
+</style>
+
+<!-- Background Layers -->
+<div class="bg-car"></div>
+<div class="overlay"></div>
+
+<div class="container-mercedes">
+
+    <h1>Events</h1>
+    <form method="get" asp-action="Index" style="margin-bottom: 30px;">
+        <input type="text" name="searchString"
+               value="@Context.Request.Query["searchString"]"
+               placeholder="Search events..."
+               style="
+                padding: 12px 20px;
+                border-radius: 50px;
+                border: 1px solid #ffffff;
+                background: transparent;
+                color: #ffffff;
+                outline: none;
+                width: 250px;
+                margin-right: 15px;
+           " />
+
+        <button type="submit" class="btn-mercedes">
+            Search
+        </button>
+    </form>
+    <a asp-action="Create" class="btn-mercedes">Create New</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Event Title</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.title</td>
+                    <td class="actions">
+                        <a asp-action="Edit" asp-route-id="@item.id">Edit</a>
+                        <a asp-action="Details" asp-route-id="@item.id">Details</a>
+                        <a asp-action="Delete" asp-route-id="@item.id">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
